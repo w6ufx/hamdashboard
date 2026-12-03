@@ -1,5 +1,5 @@
-const disableSetup = false;
-const disableLdCfg = false;
+const disableSetup = true;
+const disableLdCfg = true;
 var topBarCenterText = `W6UFX - DM13kl - Chris`;
 
 // Grid layout
@@ -23,7 +23,7 @@ var aURL = [
   [
     "2196F3", 
     "Air Quality", 
-    "https://gispub.epa.gov/airnow/?forecastcontours=forecasttomorrow&tab=loops&xmin=-8868923.932654787&xmax=-8347011.903523855&ymin=4578979.162561644&ymax=4779855.67289499", "1"
+    "https://map.purpleair.com/1/mAQI/a10/p604800/cCO#9.65/43.4007/-73.4936", "1"
   ],
   [
     "2196F3",
@@ -33,7 +33,49 @@ var aURL = [
   ],
   [
     "2196F3", 
-    "DX CLUSTER", "https://dxcluster.ha8tks.hu/map/", "1"
+    "DX CLUSTER", 
+    "https://dxcluster.ha8tks.hu/map/", 
+   "1"
+  ],
+  [
+    "2196F3", 
+    "Forecast",  
+    "https://forecast.weather.gov/MapClick.php?lat=33.4759&lon=-117.111", 
+    "1"
+  ],
+  [
+    "2196F3", 
+    "Launch", "https://www.spacelaunchschedule.com/category/ca", 
+    "1",
+  ],
+  [
+    "2196F3", 
+    "Tsunami", 
+    "https://www.tsunami.gov",
+    "1",
+  ],
+  [
+    "2196F3", 
+    "QRZ", "https://www.qrz.com",
+     "1",
+  ],
+  [
+    "2196F3", 
+    "Shipping", 
+    "https://www.marinetraffic.com",
+    "1",
+  ],
+  [
+    "2196F3", 
+    "Winlink", 
+    "https://cms.winlink.org:444/maps/propagation.aspx", 
+    "1",
+  ],
+  [
+    "2196F3", 
+    "Pico Balloons", 
+    "https://amateur.sondehub.org/index.html?embed=1&hidelist=1&hidegraph=1&expandgraph=0#!mt=Mapnik&mz=5&qm=3d&mc=33.4759,-117.111", 
+   "1"
   ],
   [
     "2196F3",
@@ -70,6 +112,34 @@ var aURL = [
     "1",
     "R",
   ],
+  [
+    "2196F3", 
+    "Band Plan", 
+    "https://kd4atw.org/wp-content/upload/2012/05/band_plan.png",
+   "1.4",
+   "R",
+   ],
+  [
+    "2196F3",
+    "SolarHam",
+    "https://solarham.com/",
+    "1",
+    "R",
+  ],
+  [
+    "2196F3",
+    "AirCraft",
+    "https://globe.adsbexchange.com/",
+    "1",
+    "R",
+  ],
+  [
+    "FC9601",
+    "SolarDash",
+    "https://kn6ptq.com/solar.html",
+    "1",
+    "R",
+  ],
   ];
 
 // Dashboard items
@@ -80,9 +150,11 @@ var aURL = [
 // but you can replace the titles and the images with anything you want.
 var aIMG = [
   [
-  ["Radar CONUS", "Radar Small"], 
+  "", 
     "https://radar.weather.gov/ridge/standard/CONUS-LARGE_loop.gif", 
     "https://radar.weather.gov/ridge/standard/CONUS_loop.gif",
+    "https://www.wpc.ncep.noaa.gov/noaa/noaa.gif",
+    "https://www.wpc.ncep.noaa.gov/basicwx/94fndfd.gif",
   ],
   [
     "LOCAL RADAR (inverted)",
@@ -91,9 +163,14 @@ var aIMG = [
   ],
   [
     "Lightning",
-   "https://images.lightningmaps.org/blitzortung/america/index.php?animation=usa",
-   "https://www.blitzortung.org/en/Images/image_b_ca.png",  
-   "https://services.swpc.noaa.gov/images/animations/geoelectric/US-Canada/EmapGraphics_1m/latest.png",
+    "https://images.lightningmaps.org/blitzortung/america/index.php?animation=usa",
+    "https://www.blitzortung.org/en/Images/image_b_ca.png",  
+    "https://www.spc.noaa.gov/products/outlook/day1otlk_1300.png",
+    "https://www.spc.noaa.gov/products/outlook/day2otlk_1730.png",
+    "https://www.spc.noaa.gov/products/outlook/day3otlk_0730.png",
+    "https://www.spc.noaa.gov/products/outlook/day48prob_1000.gif",
+   
+   
   ],
   [
     "ISS POSITION",
@@ -105,25 +182,31 @@ var aIMG = [
   [
     "SAT Pacific",
     "https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/tpw/GEOCOLOR/GOES18-TPW-GEOCOLOR-900x540.gif",
+    
   ],
   [
     "SAT Local",
     "https://cdn.star.nesdis.noaa.gov/GOES18/GLM/SECTOR/psw/EXTENT3/GOES18-PSW-EXTENT3-600x600.gif",
   ],
   [
-    "Solar",
+    "Sun/Moon",
     
     "https://umbra.nascom.nasa.gov/images/latest_aia_304.gif",
     "https://umbra.nascom.nasa.gov/images/latest_aia_1700.gif",
-   
-    
+    "https://www.moonmodule.com/cs/dm/hn.gif",
+    "https://wave.marineweather.net/itide/tides/png/ca_san_diego_san_diego_bay.png?x=1796075277",
+    "https://services.swpc.noaa.gov/images/flares/carrington/primary/094/latest/png",
   
   ],
   [
-    "",
+    "Space",
     
     "https://services.swpc.noaa.gov/images/animations/enlil/latest.jpg", 
-    //"https://services.swpc.noaa.gov/images/animations/d-rap/global/d-rap/latest.png",
+    "https://services.swpc.noaa.gov/images/animations/d-rap/global/latest.png",
+    "https://services.swpc.noaa.gov/images/animations/geoelectric/US-Canada/EmapGraphics_1m/latest.png", 
+    "https://img.propagation.dr2w.de/n-america/10M/dr2w_animation_10M.gif",
+    "https://img.propagation.dr2w.de/n-america/20M/dr2w_animation_20M.gif",
+    "https://img.propagation.dr2w.de/n-america/40M/dr2w_animation_40M.gif",
   ],
   [
     "Forcast", 
@@ -133,7 +216,9 @@ var aIMG = [
     "https://www.wpc.ncep.noaa.gov/noaa/noaa.gif",
     "https://data.mesonet.org/data/public/noaa/metar/maps/realtime/latest.tair.png",
     "https://www.weather.gov/images/crh/dhs/wwa_population.png",
-    "https://wave.marineweather.net/itide/tides/png/ca_san_diego_san_diego_bay.png?x=1796075277",
+    "https://www.cpc.ncep.noaa.gov/products/stratosphere/uv_index/uvi_map.gif",
+    "https://forecast.weather.gov/wwamap/png/US.png",
+    
   ],
   [
     "I-15",
@@ -149,6 +234,7 @@ var aIMG = [
     "https://www.nhc.noaa.gov/xgtwo/resize/xgtwo_pac_2d0_w1600.png",
     "https://www.spc.noaa.gov/climo/reports/today_filtered.gif",
     "https://www.spc.noaa.gov/products/exper/fire_wx/imgs/day8otlk_fire.gif",
+    "https://www.spc.noaa.gov/products/exper/fire_wx/imgs/day38otlk_fire.gif",
   ],
   [
     "HF PROPAGATION",
